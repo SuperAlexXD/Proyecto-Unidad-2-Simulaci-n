@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+env/
+
+# Variables de entorno / secretos
+.env
+.env.*
+!.env.example
+
+# Herramientas / caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+coverage/
+htmlcov/
+.ipynb_checkpoints/
+
+# Build / empaquetado
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# SO
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs / temporales
+*.log
+*.tmp
+
+# Salidas generadas (se regeneran con `python main.py`)
+# Dashboards HTML: reporte_simulacion.html, reporte_mejor_caso.html, etc.
+reporte_*.html
+dashboard_test.html
+reporte_smoke.html
+_test_menu.html
+
+# Exportaciones de resultados (se regeneran en cada ejecucion)
+resultados_arl.csv
+barrido_costos.csv
+tabla_decision.csv
