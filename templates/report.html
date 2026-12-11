@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ meta.title }}</title>
+  <style>
+    :root {
+      --ink: #1F2933;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --green: #0B6E4F;
+      --green-soft: #E6F3EE;
+      --orange: #E4572E;
+      --orange-soft: #FDEDE8;
+      --blue: #1F6FEB;
+      --blue-soft: #E8F0FE;
+      --amber: #F59E0B;
+      --amber-soft: #FEF3E2;
+      --violet: #8B5CF6;
+      --danger: #D93025;
+      --danger-soft: #FCE8E6;
+      --shadow: 0 12px 34px rgba(15, 23, 42, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .hero {
+      background: radial-gradient(1200px 420px at 8% -20%, #157a5b 0%, #0B6E4F 45%, #083f31 100%);
+      color: #fff;
+      padding: 54px 24px 86px;
+    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; }
+    .pill {
+      display: inline-block; font-size: 12px; letter-spacing: .13em;
+      text-transform: uppercase; background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.28); padding: 6px 12px;
+      border-radius: 999px; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 36px; margin: 0 0 12px; line-height: 1.16; font-weight: 750; }
+    .hero p { margin: 0; max-width: 820px; font-size: 16px; color: rgba(255,255,255,.9); }
+    .hero-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-tag {
+      font-size: 13px; background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 5px 11px;
+    }
+    .hero-meta { margin-top: 16px; font-size: 12px; color: rgba(255,255,255,.7); }
+
+    main { max-width: 1200px; margin: -46px auto 0; padding: 0 24px 64px; }
+
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 34px;
+    }
+    .kpi {
+      background: var(--card); border-radius: 16px; padding: 20px 22px;
+      box-shadow: var(--shadow); border: 1px solid rgba(226,232,240,.7);
+      border-top: 4px solid var(--green);
+    }
+    .kpi.orange { border-top-color: var(--orange); }
+    .kpi.blue { border-top-color: var(--blue); }
+    .kpi.amber { border-top-color: var(--amber); }
+    .kpi.violet { border-top-color: var(--violet); }
+    .kpi.danger { border-top-color: var(--danger); }
+    .kpi .label { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+    .kpi .value { font-size: 27px; font-weight: 750; margin-top: 4px; }
+    .kpi .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    section { margin-bottom: 36px; }
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 { margin: 0 0 4px; font-size: 23px; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 860px; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+
+    .card {
+      background: var(--card); border-radius: 16px; padding: 24px;
+      box-shadow: var(--shadow); border: 1px solid rgba(226,232,240,.7);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+    .spec { background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .spec .k { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .spec .v { font-size: 18px; font-weight: 650; margin-top: 2px; }
+
+    .diag { border-left: 5px solid var(--line); }
+    .diag.narrow { border-left-color: var(--orange); }
+    .diag.wide { border-left-color: var(--blue); }
+    .diag.balance { border-left-color: var(--green); }
+    .diag h3 { margin: 0 0 4px; font-size: 17px; }
+    .diag .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .diag .big { font-size: 30px; font-weight: 750; margin: 6px 0; }
+    .diag.narrow .big { color: var(--orange); }
+    .diag.wide .big { color: var(--blue); }
+    .diag.balance .big { color: var(--green); }
+    .diag ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+    .diag li { margin-bottom: 4px; }
+
+    .callout {
+      border-radius: 14px; padding: 18px 22px; font-size: 15px;
+      background: var(--green-soft); border: 1px solid #BEE3D3; color: #0A4E39;
+    }
+    .callout.orange { background: var(--orange-soft); border-color: #F6C9BA; color: #7A2C16; }
+    .callout.blue { background: var(--blue-soft); border-color: #C7D7F8; color: #1B3A6B; }
+    .callout strong { font-weight: 750; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead th {
+      text-align: right; font-size: 11px; text-transform: uppercase;
+      letter-spacing: .05em; color: var(--muted); border-bottom: 2px solid var(--line);
+      padding: 10px 12px; white-space: nowrap;
+    }
+    thead th:first-child, tbody td:first-child { text-align: left; }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: #FAFBFC; }
+    tbody tr.base-row { background: var(--green-soft); font-weight: 600; }
+    tbody tr.opt-row { background: var(--orange-soft); font-weight: 650; }
+    .scroll-x { overflow-x: auto; }
+
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+    .badge-pass { background: var(--green-soft); color: var(--green); }
+    .badge-fail { background: var(--danger-soft); color: var(--danger); }
+    .badge-opt { background: var(--orange); color: #fff; }
+    .badge-soft { background: var(--blue-soft); color: var(--blue); }
+
+    .plot { width: 100%; overflow-x: auto; padding: 14px; }
+    .plot .plotly-graph-div { width: 100% !important; }
+
+    .legend-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+    .legend-note .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 5px 0 12px; }
+
+    .method-card h3 { margin: 0 0 2px; font-size: 15px; }
+    .method-card .sub { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+    .method-card ul { margin: 0; padding-left: 17px; font-size: 13px; }
+
+    /* --- Matemáticas (MathJax) -------------------------------------- */
+    .math-block {
+      margin: 16px auto;
+      padding: 16px 22px;
+      max-width: 920px;
+      background: linear-gradient(180deg, #FBFDFC 0%, #F3F8F5 100%);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.08rem;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+    .math-block mjx-container[display="true"] { margin: 0.2em 0 !important; }
+    .math-block .formula-caption {
+      margin-top: 6px; font-size: 12.5px; color: var(--muted);
+      font-family: "Segoe UI", Inter, sans-serif; line-height: 1.45;
+    }
+    .formula-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px; margin-top: 18px;
+    }
+    .formula-card {
+      background: #F8FAFC; border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px 18px; text-align: center;
+      overflow-x: auto;
+    }
+    .formula-card .formula-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+      color: var(--muted); margin-bottom: 4px; font-weight: 650;
+    }
+    .formula-card mjx-container[display="true"] { margin: 0.25em 0 !important; }
+    mjx-container { color: inherit; }
+    mjx-container[jax="CHTML"][display="true"] { font-size: 112% !important; }
+    .math-inline { white-space: nowrap; }
+
+    .annex summary {
+      cursor: pointer; font-size: 18px; font-weight: 700; padding: 6px 0;
+      color: var(--ink); list-style: none;
+    }
+    .annex summary::-webkit-details-marker { display: none; }
+    .annex summary::before { content: "▸ "; color: var(--green); }
+    .annex[open] summary::before { content: "▾ "; }
+
+    .footer-note {
+      max-width: 1200px; margin: 0 auto; padding: 26px 24px 40px;
+      text-align: center; color: var(--muted); font-size: 12px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 560px) {
+      .hero h1 { font-size: 27px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <!-- Render de ecuaciones con MathJax (LaTeX) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        ignoreHtmlClass: 'no-mathjax'
+      },
+      chtml: {
+        scale: 1.05,
+        displayAlign: 'center'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="pill">Caso de estudio · SPC &amp; Six Sigma</span>
+    <h1>{{ meta.title }}</h1>
+    <p>{{ meta.subtitle }}</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Objetivo: \( {{ case.target | int }}\ \text{ml} \)</span>
+      <span class="hero-tag">Especificación: \( {{ case.lsl | int }} - {{ case.usl | int }}\ \text{ml} \)</span>
+      <span class="hero-tag">\( \sigma = {{ "%g" | format(case.sigma) }}\ \text{ml} \)</span>
+      <span class="hero-tag">Subgrupos \( n = {{ case.n }} \)</span>
+      <span class="hero-tag">{{ case.production_per_hour_fmt }} botellas/h</span>
+      <span class="hero-tag">Muestreo cada \( {{ "%g" | format(case.sampling_interval_min) }}\ \text{min} \) · {{ "%g" | format(case.subgroups_per_hour) }} subgrupos/h</span>
+    </div>
+    <div class="hero-meta">Generado: {{ meta.generated_at }} · Monte Carlo: {{ config.n_iterations_fmt }} corridas/escenario · Semilla {{ config.seed }}</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- KPIs ejecutivos -->
+  <section class="kpis">
+    <div class="kpi">
+      <div class="label">Límite recomendado</div>
+      <div class="value">\( \pm{{ kpis.k_opt }}\sigma \)</div>
+      <div class="hint">\( \bar{X} \in [{{ kpis.lcl_opt }},\ {{ kpis.ucl_opt }}]\ \text{ml} \)</div>
+    </div>
+    <div class="kpi amber">
+      <div class="label">Falsas alarmas/hora</div>
+      <div class="value">{{ kpis.fa_hour_opt }}</div>
+      <div class="hint">≈ {{ kpis.fa_shift_opt }} por turno de 8 h</div>
+    </div>
+    <div class="kpi blue">
+      <div class="label">Detección media</div>
+      <div class="value">{{ kpis.detect_min_opt }} min</div>
+      <div class="hint">ante descalibración de \( {{ "%g" | format(episode.delta_ml) }}\ \text{ml} \)</div>
+    </div>
+    <div class="kpi orange">
+      <div class="label">Costo esperado</div>
+      <div class="value">$ {{ kpis.cost_opt }}/h</div>
+      <div class="hint">vs $ {{ kpis.cost_narrow }}/h con \( \pm{{ case.k_narrow }}\sigma \)</div>
+    </div>
+    <div class="kpi violet">
+      <div class="label">Ahorro estimado</div>
+      <div class="value">$ {{ kpis.savings_narrow }}/h</div>
+      <div class="hint">frente a límites demasiado estrechos</div>
+    </div>
+    <div class="kpi danger">
+      <div class="label">Riesgo de unidades defectuosas</div>
+      <div class="value">{{ kpis.defective_per_drift_opt }} botellas</div>
+      <div class="hint">por evento de descalibración</div>
+    </div>
+  </section>
+
+  <!-- El caso -->
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">El caso</div>
+      <h2>Una llenadora que se descalibra</h2>
+      <p>
+        La máquina llena botellas con un objetivo de {{ case.target | int }} ml. Por desgaste,
+        la media del <strong>nivel de llenado (ml)</strong> se desplaza lentamente
+        (<strong>desplazamiento por descalibración \( \delta \)</strong>). Si el corrimiento pasa
+        desapercibido, crece el <strong>riesgo de unidades defectuosas</strong>; si la carta es
+        demasiado sensible, la línea se detiene por falsas alarmas. El ingeniero debe encontrar
+        el equilibrio.
+      </p>
+    </div>
+    <div class="card">
+      <div class="grid-4">
+        <div class="spec"><div class="k">Objetivo</div><div class="v">{{ case.target | int }} ml</div></div>
+        <div class="spec"><div class="k">Especificación</div><div class="v">{{ case.lsl | int }} – {{ case.usl | int }} ml</div></div>
+        <div class="spec"><div class="k">Desviación \( \sigma \)</div><div class="v">\( {{ "%g" | format(case.sigma) }}\ \text{ml} \)</div></div>
+        <div class="spec"><div class="k">Capacidad \( C_p \)</div><div class="v">{{ case.cp | round(2) }}</div></div>
+        <div class="spec"><div class="k">Producción</div><div class="v">{{ case.production_per_hour_fmt }} /h</div></div>
+        <div class="spec"><div class="k">Muestreo</div><div class="v">cada {{ "%g" | format(case.sampling_interval_min) }} min · {{ "%g" | format(case.subgroups_per_hour) }} subgrupos/h</div></div>
+        <div class="spec"><div class="k">Subgrupo</div><div class="v">\( n = {{ case.n }} \)</div></div>
+        <div class="spec"><div class="k">Desplazamiento por descalibración \( \delta \)</div><div class="v">\( {{ "%g" | format(episode.delta_ml) }}\ \text{ml}\;({{ "%g" | format(case.typical_delta) }}\sigma) \)</div></div>
+        <div class="spec"><div class="k">Costo parada / defectuosa</div><div class="v">$ {{ case.false_alarm_cost | int }} / $ {{ "%g" | format(case.defect_cost) }}</div></div>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-title">Límites de control de la media</div>
+          \[
+            \begin{aligned}
+              UCL &= \mu_0 + k\,\frac{\sigma}{\sqrt{n}}\\
+              LCL &= \mu_0 - k\,\frac{\sigma}{\sqrt{n}}
+            \end{aligned}
+          \]
+          <div class="formula-caption">
+            \( \mu_0 = {{ case.target | int }}\ \text{ml} \), \( \sigma = {{ "%g" | format(case.sigma) }}\ \text{ml} \), \( n = {{ case.n }} \).
+          </div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-title">Capacidad potencial del proceso</div>
+          \[
+            C_p = \frac{USL - LSL}{6\sigma} = {{ case.cp | round(2) }}
+          \]
+          <div class="formula-caption">
+            Relación entre la especificación y la variabilidad natural del proceso.
+          </div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-title">Longitud media de corrida (ARL)</div>
+          \[
+            \begin{aligned}
+              \mathrm{ARL}_0 &= \frac{1}{\alpha}\\
+              \mathrm{ARL}_1 &= \frac{1}{1-\beta}
+            \end{aligned}
+          \]
+          <div class="formula-caption">
+            \( \alpha \) = falsa alarma por punto; \( 1-\beta \) = potencia de detección.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diagnóstico visual -->
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Diagnóstico visual</div>
+      <h2>Nivel de llenado (ml): Fase 1 estable → Fase 2 descalibrada</h2>
+      <p>
+        Ambos paneles muestran <strong>exactamente los mismos datos</strong>; solo cambian los
+        límites de control. A la izquierda, límites estrechos detectan rápido pero generan falsas
+        alarmas en la fase estable. A la derecha, límites amplios eliminan las falsas alarmas pero
+        tardan más en detectar la descalibración.
+      </p>
+    </div>
+    <div class="card plot">{{ figures.episode | safe }}</div>
+    <div class="legend-note">
+      <span class="dot" style="background:#F59E0B"></span> Falsa alarma (parada innecesaria)
+      <span class="dot" style="background:#D93025"></span> Detección real de la descalibración
+      <span class="dot" style="background:#0B6E4F"></span> Fase 1 estable
+      <span class="dot" style="background:#E4572E"></span> Fase 2 descalibrada
+    </div>
+  </section>
+
+  <!-- Estrategias del ingeniero -->
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">El dilema del ingeniero</div>
+      <h2>Tres estrategias frente al mismo proceso</h2>
+      <p>El mismo nivel de llenado, tres decisiones posibles. Los números provienen del modelo estadístico y económico.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card diag narrow">
+        <h3>Límites estrechos (alta sensibilidad)</h3>
+        <div class="sub">\( \pm{{ case.k_narrow }}\sigma \) · \( UCL = {{ diagnosis.narrow.ucl_ml | round(1) }}\ \text{ml} \)</div>
+        <div class="big">{{ diagnosis.narrow.false_alarms_per_hour | round(2) }} falsas/h</div>
+        <ul>
+          <li>\( \mathrm{ARL}_0 = \mathbf{ {{ diagnosis.narrow.arl0 | int }} } \) subgrupos entre falsas alarmas.</li>
+          <li>≈ {{ diagnosis.narrow.false_alarms_per_shift | round(1) }} paradas por turno de 8 h.</li>
+          <li>Costo estimado: <strong>$ {{ diagnosis.narrow.total_cost | round(0) }}/h</strong>.</li>
+          <li>Detecta el fallo casi de inmediato, pero la línea se detiene sin motivo.</li>
+        </ul>
+      </div>
+
+      <div class="card diag balance">
+        <h3>Equilibrio recomendado</h3>
+        <div class="sub">\( \pm{{ kpis.k_opt }}\sigma \) · \( UCL = {{ kpis.ucl_opt }}\ \text{ml} \) · \( LCL = {{ kpis.lcl_opt }}\ \text{ml} \)</div>
+        <div class="big">$ {{ kpis.cost_opt }}/h</div>
+        <ul>
+          <li>{{ kpis.fa_hour_opt }} falsas alarmas/h (≈ {{ kpis.fa_shift_opt }} por turno).</li>
+          <li>Detección media: <strong>{{ kpis.detect_min_opt }} min</strong>.</li>
+          <li>≈ {{ kpis.defective_per_drift_opt }} botellas defectuosas por descalibración.</li>
+          <li>Minimiza el costo total esperado del proceso.</li>
+        </ul>
+      </div>
+
+      <div class="card diag wide">
+        <h3>Límites amplios (baja sensibilidad)</h3>
+        <div class="sub">\( \pm{{ case.k_wide }}\sigma \) · \( UCL = {{ diagnosis.wide.ucl_ml | round(1) }}\ \text{ml} \)</div>
+        <div class="big">{{ diagnosis.wide.detection_minutes | round(1) }} min</div>
+        <ul>
+          <li>\( \mathrm{ARL}_1 = \mathbf{ {{ diagnosis.wide.arl1 | round(1) }} } \) subgrupos hasta detectar.</li>
+          <li>≈ {{ diagnosis.wide.defective_per_drift | round(0) }} botellas defectuosas por evento.</li>
+          <li>Costo estimado: <strong>$ {{ diagnosis.wide.total_cost | round(0) }}/h</strong>.</li>
+          <li>Sin falsas alarmas, pero el fallo permanece oculto demasiado tiempo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diagnóstico y Toma de Decisiones -->
+  <section id="diagnostico-decisiones">
+    <div class="section-head">
+      <div class="eyebrow">Trade-off · falsas alarmas vs. riesgo de defectuosas</div>
+      <h2>Diagnóstico y Toma de Decisiones</h2>
+      <p>
+        Este es el corazón del caso. Los <strong>límites estrechos</strong> reducen el
+        \( \mathrm{ARL}_1 \) (detección rápida de la descalibración) pero bajan el
+        \( \mathrm{ARL}_0 \), disparando las <strong>falsas alarmas</strong> y el costo de las
+        paradas. Los <strong>límites amplios</strong> elevan el \( \mathrm{ARL}_0 \), pero también
+        el \( \mathrm{ARL}_1 \): la máquina sigue descalibrada y crece el
+        <strong>riesgo de unidades defectuosas</strong>. El punto óptimo \( \pm k\sigma \) minimiza
+        el costo total esperado.
+      </p>
+    </div>
+
+    <div class="card plot" style="margin-bottom:20px;">{{ figures.cost | safe }}</div>
+
+    <div class="card plot">{{ figures.arl_k | safe }}</div>
+    <div class="legend-note" style="margin-bottom:20px;">
+      <span class="dot" style="background:#F59E0B"></span> \( \mathrm{ARL}_0 \) bajo = falsas alarmas frecuentes.
+      <span class="dot" style="background:#1F6FEB"></span> \( \mathrm{ARL}_1 \) alto = detección lenta de la
+      descalibración. La línea punteada marca el límite económicamente óptimo.
+    </div>
+
+    <div class="callout" style="margin-bottom:20px;">
+      <strong>Recomendación del punto óptimo:</strong> fijar los límites en
+      <strong>\( \pm{{ kpis.k_opt }}\sigma \)</strong>, es decir, vigilar el nivel de llenado medio entre
+      <strong>\( {{ kpis.lcl_opt }} \le \bar{X} \le {{ kpis.ucl_opt }}\ \text{ml} \)</strong>. Este punto equilibra
+      {{ kpis.fa_hour_opt }} falsas alarmas por hora con una detección media de
+      {{ kpis.detect_min_opt }} min y un riesgo de
+      {{ kpis.defective_per_drift_opt }} botellas defectuosas por descalibración, a un costo
+      esperado de <strong>$ {{ kpis.cost_opt }}/hora</strong>.
+    </div>
+
+    <div class="card scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>Límite \( \pm k\sigma \)</th>
+            <th>\( \mathrm{ARL}_0 \) (falsas alarmas)</th>
+            <th>Falsas alarmas/h</th>
+            <th>\( \mathrm{ARL}_1 \) (detección)</th>
+            <th>Detección (min)</th>
+            <th>Riesgo: defectuosas / evento</th>
+            <th>Costo total ($/h)</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for r in decision %}
+          <tr class="{% if r.is_optimum %}opt-row{% endif %}">
+            <td>
+              \( \pm{{ r.k | round(2) }}\sigma \)
+              {% if r.is_optimum %}<span class="badge badge-opt">Recomendado</span>{% endif %}
+            </td>
+            <td>{{ r.arl0 | int }}</td>
+            <td>{{ r.false_alarms_per_hour | round(3) }}</td>
+            <td>{{ r.arl1 | round(2) }}</td>
+            <td>{{ r.detection_minutes | round(1) }}</td>
+            <td>{{ r.defective_per_drift | int }}</td>
+            <td>$ {{ r.total_cost | round(2) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <div class="legend-note">
+        La fila resaltada es el óptimo económico. Obsérvese el trade-off: al estrechar los
+        límites caen el \( \mathrm{ARL}_1 \) y el riesgo de defectuosas, pero suben las falsas
+        alarmas y su costo.
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultados Monte Carlo -->
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Monte Carlo</div>
+      <h2>Nivel de llenado: la descalibración dispara la señal (carta \( \bar{X} \))</h2>
+      <p>
+        {{ config.n_iterations_fmt }} corridas por escenario. El \( \mathrm{ARL} \) se expresa en subgrupos
+        (uno cada {{ case.sampling_interval_min }} min) y se traduce a tiempo de detección: cuanto
+        mayor es el desplazamiento \( \delta \), menor es el \( \mathrm{ARL} \) y menor el riesgo de
+        unidades defectuosas.
+      </p>
+    </div>
+    <div class="card plot" style="margin-bottom:20px;">{{ figures.arl_delta | safe }}</div>
+
+    <div class="card scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>\( \delta\,(\sigma) \)</th>
+            <th>Desviación media (ml)</th>
+            <th>\( \mathrm{ARL} \) simulado</th>
+            <th>\( \mathrm{ARL} \) teórico</th>
+            <th>Tiempo medio hasta señal (min)</th>
+            <th>Error simulado</th>
+            <th>Potencia / Falsas alarmas</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for row in xr_rows %}
+          <tr class="{% if row.is_base %}base-row{% endif %}">
+            <td>{{ row.delta }}</td>
+            <td>{{ row.delta_ml }} ml</td>
+            <td>{{ row.arl_sim }}</td>
+            <td>{{ row.arl_theory }}</td>
+            <td>{{ row.signal_minutes }}</td>
+            <td>{{ row.error_label }}: {{ row.error_pct }} %</td>
+            <td>
+              {% if row.is_base %}
+                Falsas alarmas/h: {{ row.false_alarms_hour }}
+              {% else %}
+                Potencia: {{ row.power_pct }} %
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <div class="legend-note">
+        En \( \delta = 0 \) el proceso está estable: el \( \mathrm{ARL}_0 \) mide cuántos subgrupos pasan entre falsas
+        alarmas. Para \( \delta > 0 \) el \( \mathrm{ARL}_1 \) mide el retraso de detección de la descalibración.
+      </div>
+    </div>
+  </section>
+
+  <!-- Conclusiones -->
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Cierre</div>
+      <h2>Conclusiones para la toma de decisiones</h2>
+    </div>
+    <div class="card">
+      <ol style="margin:0; padding-left:20px;">
+        {% for text in conclusions %}
+        <li style="margin-bottom:10px; font-size:15px;">{{ text | safe }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Anexo técnico -->
+  <section>
+    <details class="annex card" open>
+      <summary>Anexo técnico: validación del motor y arquitectura</summary>
+      <div style="margin-top:18px;">
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="card method-card" style="box-shadow:none;">
+            <h3>Strategy · Generadores</h3>
+            <div class="sub">Variables aleatorias</div>
+            <ul>
+              <li>Normal: \( X \sim \mathcal{N}(\mu,\sigma^2) \) con el método polar de Marsaglia.</li>
+              <li>Poisson: \( C \sim \mathrm{Poisson}(\lambda) \) por transformada inversa de la CDF.</li>
+            </ul>
+          </div>
+          <div class="card method-card" style="box-shadow:none;">
+            <h3>Factory · Cartas</h3>
+            <div class="sub">Instanciación por tipo</div>
+            <ul>
+              <li>Carta \( \bar{X} \)-R para el nivel de llenado.</li>
+              <li>Carta \( C \) para el conteo de defectos.</li>
+              <li>Límites \( \pm k\sigma \) configurables.</li>
+            </ul>
+          </div>
+          <div class="card method-card" style="box-shadow:none;">
+            <h3>Observer · Eventos</h3>
+            <div class="sub">Publisher / Subscriber</div>
+            <ul>
+              <li>Notifica cada escenario Monte Carlo.</li>
+              <li>{{ config.n_iterations_fmt }} corridas por escenario.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="card method-card" style="box-shadow:none;">
+            <h3>Modelo de simulacion</h3>
+            <div class="sub">SPC + Monte Carlo</div>
+            <div class="math-block" style="margin-top:10px;">
+              $$
+              \begin{aligned}
+                X_i &\sim \mathcal{N}(\mu_\delta,\ \sigma^2), & \mu_\delta &= \text{objetivo} + \delta\sigma,\\
+                C &\sim \mathrm{Poisson}(\lambda_\delta), & \lambda_\delta &= c + \delta\sqrt{c}.
+              \end{aligned}
+              $$
+            </div>
+            <ul>
+              <li>Con objetivo {{ case.target | int }} ml, \( \sigma = {{ "%g" | format(case.sigma) }}\ \text{ml} \) y \( n = {{ case.n }} \), se vigila la media del subgrupo con \( UCL/LCL = \mu_0 \pm k\,\sigma/\sqrt{n} \).</li>
+              <li>Con \( c = {{ "%g" | format(config.c_param) }} \), la descalibracion se expresa en unidades de \( \sqrt{c} \).</li>
+              <li>Cada corrida genera subgrupos/conteos hasta una senal; el \( \mathrm{ARL} \) es el promedio de longitudes en {{ config.n_iterations_fmt }} corridas por escenario.</li>
+              <li>Semilla base {{ config.seed }}. Semillas por escenario: \( \text{base} + 1000 + \mathrm{round}(10\delta) \) (X-R) y \( \text{base} + 2000 + \mathrm{round}(10\delta) \) (C).</li>
+            </ul>
+          </div>
+          <div class="card method-card" style="box-shadow:none;">
+            <h3>Generador LCG manual</h3>
+            <div class="sub">Congruencial lineal (implementado a mano, sin numpy.random)</div>
+            <div class="math-block" style="margin-top:10px;">
+              $$
+              \begin{aligned}
+                X_{n+1} &= (a\,X_n + c) \bmod m,\\
+                U_n &= \frac{X_n}{m}, \qquad U_n \in [0,1).
+              \end{aligned}
+              $$
+            </div>
+            <ul>
+              <li>Parametros: \( a = {{ config.lcg_a }} \), \( c = {{ config.lcg_c }} \), \( m = 2^{32} \).</li>
+              <li>La semilla inicializa \( X_0 \); cada llamada avanza el estado manualmente.</li>
+              <li>Este LCG es la <strong>unica</strong> fuente de aleatoriedad del simulador (requisito de Simulacion).</li>
+            </ul>
+          </div>
+          <div class="card method-card" style="box-shadow:none;">
+            <h3>Normal - Marsaglia polar</h3>
+            <div class="sub">Uniformes del LCG + rechazo + transformacion polar</div>
+            <div class="math-block" style="margin-top:10px;">
+              $$
+              \begin{aligned}
+                U,V &\sim \mathcal{U}(-1,1), & S &= U^2 + V^2 < 1,\\
+                Z &= U\sqrt{\frac{-2\ln S}{S}}, & Z' &= V\sqrt{\frac{-2\ln S}{S}},\\
+                X &= \mu_\delta + \sigma Z.
+              \end{aligned}
+              $$
+            </div>
+            <ul>
+              <li>Se rechaza el par si \( S \ge 1 \) o \( S = 0 \) (ciclo de rechazo).</li>
+              <li>La pareja \((Z,Z')\) se escala a media \( \mu_\delta \) y desviacion \( \sigma \) ({{ "%g" | format(case.sigma) }} ml).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="card method-card" style="box-shadow:none;">
+            <h3>Poisson - Transformada inversa</h3>
+            <div class="sub">Uniforme del LCG + acumulacion iterativa de la CDF</div>
+            <div class="math-block" style="margin-top:10px;">
+              $$
+              \begin{aligned}
+                U &\sim \mathcal{U}(0,1),\qquad p_0 = e^{-\lambda_\delta},\quad F_0 = p_0,\\
+                p_k &= p_{k-1}\,\frac{\lambda_\delta}{k},\qquad F_k = F_{k-1}+p_k,\\
+                k &= \min\{\, j : F_j \ge U \,\}.
+              \end{aligned}
+              $$
+            </div>
+            <ul>
+              <li>Se acumula probabilidad hasta superar el uniforme \( U \) del LCG.</li>
+              <li>En la carta \( C \), \( \lambda_\delta = c + \delta\sqrt{c} \); \( \delta \) se expresa en unidades de \( \sqrt{c} \).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="box-shadow:none;">
+            <h3 style="margin-top:0;">{{ gof_normal.distribution }} · {{ gof_normal.method }}</h3>
+            <div class="scroll-x">
+              <table>
+                <thead><tr><th>Prueba</th><th>Estadístico</th><th>p-valor</th><th>Resultado</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Chi-cuadrado ({{ gof_normal.chi_square.n_classes }} clases)</td>
+                    <td>\( \chi^2 = {{ gof_normal.chi_square.statistic | round(4) }} \)</td>
+                    <td>{{ gof_normal.chi_square.p_value | round(4) }}</td>
+                    <td><span class="{{ verdict_class(gof_normal.chi_square.reject) }}">{{ tag_for_test(gof_normal.chi_square) }}</span></td>
+                  </tr>
+                  <tr>
+                    <td>Kolmogorov-Smirnov</td>
+                    <td>\( D = {{ gof_normal.ks.statistic | round(4) }} \)</td>
+                    <td>{{ gof_normal.ks.p_value | round(4) }}</td>
+                    <td><span class="{{ verdict_class(gof_normal.ks.reject) }}">{{ tag_for_test(gof_normal.ks) }}</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" style="box-shadow:none;">
+            <h3 style="margin-top:0;">{{ gof_poisson.distribution }} · {{ gof_poisson.method }}</h3>
+            <div class="scroll-x">
+              <table>
+                <thead><tr><th>Prueba</th><th>Estadístico</th><th>p-valor</th><th>Resultado</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Chi-cuadrado ({{ gof_poisson.chi_square.n_classes }} clases)</td>
+                    <td>\( \chi^2 = {{ gof_poisson.chi_square.statistic | round(4) }} \)</td>
+                    <td>{{ gof_poisson.chi_square.p_value | round(4) }}</td>
+                    <td><span class="{{ verdict_class(gof_poisson.chi_square.reject) }}">{{ tag_for_test(gof_poisson.chi_square) }}</span></td>
+                  </tr>
+                  <tr>
+                    <td>Kolmogorov-Smirnov</td>
+                    <td>\( D = {{ gof_poisson.ks.statistic | round(4) }} \)</td>
+                    <td>{{ gof_poisson.ks.p_value | round(4) }}</td>
+                    <td><span class="{{ verdict_class(gof_poisson.ks.reject) }}">{{ tag_for_test(gof_poisson.ks) }}</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card plot" style="box-shadow:none;">{{ figures.gof_normal | safe }}</div>
+          <div class="card plot" style="box-shadow:none;">{{ figures.gof_poisson | safe }}</div>
+        </div>
+
+        <div class="grid-3" style="margin-top:20px;">
+          <div class="card" style="box-shadow:none;">
+            <div class="spec"><div class="k">Carta \( \bar{X} \)-R (subgrupo)</div><div class="v">\( n = {{ case.n }} \)</div></div>
+          </div>
+          <div class="card" style="box-shadow:none;">
+            <div class="spec"><div class="k">\( \sigma_{\bar{X}} \) del subgrupo</div><div class="v">\( {{ case.sigma_xbar | round(3) }}\ \text{ml} \)</div></div>
+          </div>
+          <div class="card" style="box-shadow:none;">
+            <div class="spec"><div class="k">Validación global</div><div class="v">
+              {% if validation_ok %}<span class="badge badge-pass">Aprobada</span>{% else %}<span class="badge badge-fail">Revisar</span>{% endif %}
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+</main>
+
+<div class="footer-note">
+  Dashboard generado automáticamente · Caso de estudio de la máquina de llenado · Python + NumPy + SciPy + Pandas + Plotly + Jinja2.
+</div>
+
+</body>
+</html>
